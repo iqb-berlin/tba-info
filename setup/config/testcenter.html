@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-a9728c304f029a882273a40c04477b7d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-094ab8654864ad51d71ddd548e1c761a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-cd444a2adeb3f96d908fb3750fa66d32.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
@@ -1247,10 +1247,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sicherheit" id="toc-sicherheit" class="nav-link" data-scroll-target="#sicherheit">Sicherheit</a></li>
   <li><a href="#services" id="toc-services" class="nav-link" data-scroll-target="#services">Services</a>
   <ul class="collapse">
-  <li><a href="#datenbank-connection" id="toc-datenbank-connection" class="nav-link" data-scroll-target="#datenbank-connection">Datenbank Connection</a></li>
-  <li><a href="#broadcasting-service" id="toc-broadcasting-service" class="nav-link" data-scroll-target="#broadcasting-service">Broadcasting Service</a></li>
-  <li><a href="#file-service" id="toc-file-service" class="nav-link" data-scroll-target="#file-service">File Service</a></li>
-  <li><a href="#cache-service" id="toc-cache-service" class="nav-link" data-scroll-target="#cache-service">Cache Service</a></li>
+  <li><a href="#broadcaster-service" id="toc-broadcaster-service" class="nav-link" data-scroll-target="#broadcaster-service">Broadcaster-Service</a></li>
+  <li><a href="#file-server" id="toc-file-server" class="nav-link" data-scroll-target="#file-server">File-Server</a></li>
   </ul></li>
   <li><a href="#weitere-netzwerkeinstellungen" id="toc-weitere-netzwerkeinstellungen" class="nav-link" data-scroll-target="#weitere-netzwerkeinstellungen">Weitere Netzwerkeinstellungen</a></li>
   <li><a href="#development-parameters" id="toc-development-parameters" class="nav-link" data-scroll-target="#development-parameters">Development Parameters</a></li>
@@ -1343,10 +1341,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="server-administratorin-konfigurationsoptionen-in-der-.env.prod" class="level1">
 <h1>Server-Administrator*in: Konfigurationsoptionen in der .env.prod</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hinweis
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mehr Informationen sind in der <a href="https://iqb.pages.cms.hu-berlin.de/testcenter/pages/config-prod.html">technischen Dokumentation</a> zu finden.</p>
+</div>
+</div>
 <p>Betreiber einer Testcenter-Instanz (Server-Admins) können im .env-File eine Reihe von Konfigurationen Vornehmen. Diese sollten nur mit Vorsicht und Kenntnis verändert werden.</p>
 <section id="version" class="level2">
 <h2 class="anchored" data-anchor-id="version">Version</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">VERSION</span><span class="ot">=</span><span class="st">15.1.8</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">VERSION</span><span class="ot">=</span><span class="st">19.1.0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Die verwendete Testcenter-Version. Wird hier eine höhere (verfügbare) Version eingetragen, so werden beim nächsten Start entsprechen images von DockerHub gezogen und in der Folge die Datenbank angepasst. Dies sollte allerdings <strong>niemals</strong> von Hand erfolgen, sondern mittels der <code>update.sh</code>, da diese auch die compose-files usw. aktualisiert. Downgrades auf eine vergangene Version sollten grundsätzlich vermieden werden.</p>
 </section>
 <section id="grundsätzliche-netzwerkeinstellungen." class="level2">
@@ -1366,56 +1377,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="services" class="level2">
 <h2 class="anchored" data-anchor-id="services">Services</h2>
-<section id="datenbank-connection" class="level3">
-<h3 class="anchored" data-anchor-id="datenbank-connection">Datenbank Connection</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">MYSQL_ROOT_PASSWORD</span><span class="ot">=</span><span class="st">secret_root_pw</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">MYSQL_DATABASE</span><span class="ot">=</span><span class="st">iqb_tba_testcenter</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">MYSQL_USER</span><span class="ot">=</span><span class="st">iqb_tba_db_user</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">MYSQL_PASSWORD</span><span class="ot">=</span><span class="st">iqb_tba_db_password</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Verbindungen zur Datenbank. Wird normalerweise bei der Installation gesetzt und nicht mehr angefasst.</p>
+<section id="broadcaster-service" class="level3">
+<h3 class="anchored" data-anchor-id="broadcaster-service">Broadcaster-Service</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">BROADCASTER_ENABLED</span><span class="ot">=</span><span class="kw">true</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der Broadcaster-Service ist ein <strong>optionaler</strong> Zusatzservice, der Websocket-Verbindungen ermöglicht. Sollten Ihre Server oder Teilnehmer aus irgendwelchen Gründen Websockets nicht verwenden wollen oder können, können Sie ihn hier abschalten.</p>
 </section>
-<section id="broadcasting-service" class="level3">
-<h3 class="anchored" data-anchor-id="broadcasting-service">Broadcasting Service</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">BROADCAST_SERVICE_ENABLED</span><span class="ot">=</span><span class="kw">true</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Der Broadcasting-Service ist ein <strong>optionaler</strong> Zusatzservice, der Websocket-Verbindungen ermöglicht. Sollten ihre Server oder Teilnehmer aus irgendwelchen Gründen Websockets nicht verwenden wollen oder können, können Sie ihn hier abschalten.</p>
-</section>
-<section id="file-service" class="level3">
-<h3 class="anchored" data-anchor-id="file-service">File Service</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">FILE_SERVICE_ENABLED</span><span class="ot">=</span><span class="kw">true</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Der File-Service übernimmt die Auslieferung der eigentlichen Testinhalte. Ihn abzuschalten und die Inhalte mit dem Backend ausliefern verschlechtert die Performance des Testcenters maßgeblich.</p>
-</section>
-<section id="cache-service" class="level3">
-<h3 class="anchored" data-anchor-id="cache-service">Cache Service</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">CACHE_SERVICE_INCLUDE_FILES</span><span class="ot">=</span><span class="kw">no</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">CACHE_SERVICE_RAM</span><span class="ot">=</span><span class="dv">1073741824</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Der Cache-Service cached Authentifizierungen für den File-Service, sodass beim Laden der Testinhalte das Backend nicht mehr verwendet werden muss.</p>
-<p>Er kann aber auch verwendet werden, um die Testinhalte selbst im Arbeitsspeicher des Servers zu speichern. Dazu ist dieser parameter auf <code>yes</code> zu setzen und eine entsprechende Menge dafür freigegebenen Arbeitsspeicher (in Byte) anzugeben. Es liegen bisher wenig Erkenntnisse über Performance-Gewinn, Fehleranfälligkeit usw. dieser Option vor, daher ist sie Standardmäßig ausgeschaltet.</p>
+<section id="file-server" class="level3">
+<h3 class="anchored" data-anchor-id="file-server">File-Server</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">FILE_SERVER_ENABLED</span><span class="ot">=</span><span class="kw">true</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der File-Server übernimmt die Auslieferung der eigentlichen Testinhalte. Ihn abzuschalten und die Inhalte mit dem Backend ausliefern verschlechtert die Performance des Testcenters maßgeblich.</p>
 </section>
 </section>
 <section id="weitere-netzwerkeinstellungen" class="level2">
 <h2 class="anchored" data-anchor-id="weitere-netzwerkeinstellungen">Weitere Netzwerkeinstellungen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">DOCKER_DAEMON_MTU</span><span class="ot">=</span><span class="dv">1500</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>MTU wert des Netzwerks. Außer in bestimmten Server-Umgebungen ist er 1500.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">DOCKERHUB_PROXY</span><span class="ot">=</span><span class="st">''</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">DOCKERHUB_PROXY</span><span class="ot">=</span><span class="st">''</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Sie verwenden einen lokalen Proxy für DockerHub? Dann können Sie ihn hier angeben.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">RESTART_POLICY</span><span class="ot">=</span><span class="kw">no</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">RESTART_POLICY</span><span class="ot">=</span><span class="kw">no</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Restart-Policy der Docker-Container: no, always, on-failure, unless-stopped</p>
 </section>
 <section id="development-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="development-parameters">Development Parameters</h2>
 <p>Die folgenden Parameter können für Experimente, in Debug-Situationen usw. eingesetzt werden. Sie sollten im Normalbetrieb aber nie im .env File auftauchen:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">OVERWRITE_INSTALLATION</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">OVERWRITE_INSTALLATION</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Bei Neustart wird die Installation neu aufgesetzt. <em>Alle Daten, User, Testinhalte und Konfigurationen gehen mit Neustart verloren</em>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="dt">SKIP_READ_FILES</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">SKIP_READ_FILES</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das (Neu-)Einlesen der Dateien beim Start wird übersprungen. Damit kann der Systemstart deutlich beschleunigt werden, die Datenintegrität ist jedoch nicht mehr gewahrt. <strong>Ab Testcenter 15.2.0 werden ohnehin nur noch Workspaces neu eingelesen, die sich verändert haben. Die Einstellung ist damit beinahe obsolet.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="dt">SKIP_DB_INTEGRITY</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">SKIP_DB_INTEGRITY</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der Integritätscheck der Datenbank beim Starten wird übersprungen. Nur dann nützlich, wenn man ein kaputtes System unbedingt noch einmal hochfahren will.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dt">NO_SAMPLE_DATA</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">NO_SAMPLE_DATA</span><span class="ot">=</span><span class="st">"no"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Anlegen des Beispiel-Arbeitsbereiches wird bei einer Neuinstallation übersprungen. Wird ein bereits vorhandenes System gestartet, hat diese Einstellung keine Auswirkungen.</p>
 </section>
 </section>
 <section id="server-administratorin-tls-einrichten" class="level1">
 <h1>Server-Administrator*in: TLS einrichten</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hinweis
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mehr Informationen sind in der <a href="https://iqb.pages.cms.hu-berlin.de/testcenter/pages/config-prod.html">technischen Dokumentation</a> zu finden.</p>
+</div>
+</div>
 <p>Außer in <a href="../../setup/offline/index.html">Offline-Szenarien</a> muss TLS verwendet werden. Dazu sind Zertifikate zu besorgen und im testcenter-Verzeichnis unter <code>config/certs</code> abzulegen. Die Namen der Zertifikatsdateien sind in der Datei <code>config/tls-config.yml</code> anzugeben.</p>
 <p>Ist TLS nicht eingerichtet, so wird ein self-signed-Certificate verwendet - mit der Folge, dass Nutzer des Testcenters eine Sicherheitswarnung von ihrem Browser bekommen.</p>
 </section>

@@ -47,12 +47,16 @@ Um die Kubernetes-Konfiguration zu vereinfachen, existiert dieses Skript, welche
 
 # Server-Administrator\*in: Konfigurationsoptionen in der .env.prod
 
+> **NOTE:**
+>
+> Mehr Informationen sind in der [technischen Dokumentation](https://iqb.pages.cms.hu-berlin.de/testcenter/pages/config-prod.html) zu finden.
+
 Betreiber einer Testcenter-Instanz (Server-Admins) können im .env-File eine Reihe von Konfigurationen Vornehmen. Diese sollten nur mit Vorsicht und Kenntnis verändert werden.
 
 ## Version
 
 ``` ini
-VERSION=15.1.8
+VERSION=19.1.0
 ```
 
 Die verwendete Testcenter-Version. Wird hier eine höhere (verfügbare) Version eingetragen, so werden beim nächsten Start entsprechen images von DockerHub gezogen und in der Folge die Datenbank angepasst. Dies sollte allerdings **niemals** von Hand erfolgen, sondern mittels der `update.sh`, da diese auch die compose-files usw. aktualisiert. Downgrades auf eine vergangene Version sollten grundsätzlich vermieden werden.
@@ -88,51 +92,23 @@ Salt für verwendete admin-passwörter. Achtung: Ändern Sie diese Einstellung n
 
 ## Services
 
-### Datenbank Connection
+### Broadcaster-Service
 
 ``` ini
-MYSQL_ROOT_PASSWORD=secret_root_pw
-MYSQL_DATABASE=iqb_tba_testcenter
-MYSQL_USER=iqb_tba_db_user
-MYSQL_PASSWORD=iqb_tba_db_password
+BROADCASTER_ENABLED=true
 ```
 
-Verbindungen zur Datenbank. Wird normalerweise bei der Installation gesetzt und nicht mehr angefasst.
+Der Broadcaster-Service ist ein **optionaler** Zusatzservice, der Websocket-Verbindungen ermöglicht. Sollten Ihre Server oder Teilnehmer aus irgendwelchen Gründen Websockets nicht verwenden wollen oder können, können Sie ihn hier abschalten.
 
-### Broadcasting Service
+### File-Server
 
 ``` ini
-BROADCAST_SERVICE_ENABLED=true
+FILE_SERVER_ENABLED=true
 ```
 
-Der Broadcasting-Service ist ein **optionaler** Zusatzservice, der Websocket-Verbindungen ermöglicht. Sollten ihre Server oder Teilnehmer aus irgendwelchen Gründen Websockets nicht verwenden wollen oder können, können Sie ihn hier abschalten.
-
-### File Service
-
-``` ini
-FILE_SERVICE_ENABLED=true
-```
-
-Der File-Service übernimmt die Auslieferung der eigentlichen Testinhalte. Ihn abzuschalten und die Inhalte mit dem Backend ausliefern verschlechtert die Performance des Testcenters maßgeblich.
-
-### Cache Service
-
-``` ini
-CACHE_SERVICE_INCLUDE_FILES=no
-CACHE_SERVICE_RAM=1073741824
-```
-
-Der Cache-Service cached Authentifizierungen für den File-Service, sodass beim Laden der Testinhalte das Backend nicht mehr verwendet werden muss.
-
-Er kann aber auch verwendet werden, um die Testinhalte selbst im Arbeitsspeicher des Servers zu speichern. Dazu ist dieser parameter auf `yes` zu setzen und eine entsprechende Menge dafür freigegebenen Arbeitsspeicher (in Byte) anzugeben. Es liegen bisher wenig Erkenntnisse über Performance-Gewinn, Fehleranfälligkeit usw. dieser Option vor, daher ist sie Standardmäßig ausgeschaltet.
+Der File-Server übernimmt die Auslieferung der eigentlichen Testinhalte. Ihn abzuschalten und die Inhalte mit dem Backend ausliefern verschlechtert die Performance des Testcenters maßgeblich.
 
 ## Weitere Netzwerkeinstellungen
-
-``` ini
-DOCKER_DAEMON_MTU=1500
-```
-
-MTU wert des Netzwerks. Außer in bestimmten Server-Umgebungen ist er 1500.
 
 ``` ini
 DOCKERHUB_PROXY=''
@@ -175,6 +151,10 @@ NO_SAMPLE_DATA="no"
 Das Anlegen des Beispiel-Arbeitsbereiches wird bei einer Neuinstallation übersprungen. Wird ein bereits vorhandenes System gestartet, hat diese Einstellung keine Auswirkungen.
 
 # Server-Administrator\*in: TLS einrichten
+
+> **NOTE:**
+>
+> Mehr Informationen sind in der [technischen Dokumentation](https://iqb.pages.cms.hu-berlin.de/testcenter/pages/config-prod.html) zu finden.
 
 Außer in [Offline-Szenarien](../../setup/offline/index.llms.md) muss TLS verwendet werden. Dazu sind Zertifikate zu besorgen und im testcenter-Verzeichnis unter `config/certs` abzulegen. Die Namen der Zertifikatsdateien sind in der Datei `config/tls-config.yml` anzugeben.
 
