@@ -2,7 +2,7 @@
 
 > **NOTE:**
 >
-> Der Gruppenmonitor wird auch manchmal als **Testleitungskonsole** bezeichnet.
+> Der Gruppenmonitor wird auch als **Testleitungskonsole** bezeichnet.
 
 Die Zugangsdaten der Testpersonen sind Gruppen zugeordnet. Der Testleitung steht ein spezielles Instrument zur Verfügung, eine Gruppe während der Testdurchführung zu beobachten und die Teilnehmer ggf. im Test zu navigieren. Dieses Instrument trägt die Bezeichnung: **Gruppenmonitor**. Der Gruppenmonitor ist ein Teil des Testcenters, es handelt sich hier also nicht um eine separate Anwendung.
 
